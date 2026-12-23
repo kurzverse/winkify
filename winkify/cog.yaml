@@ -1,0 +1,22 @@
+build:
+  gpu: true
+  cuda: "12.1"
+  python_version: "3.11"
+  system_packages:
+    - "git"
+    - "ffmpeg"
+    - "libgl1"
+    - "libglib2.0-0"
+  python_packages:
+    - "torch==2.4.1"
+    - "torchvision==0.19.1"
+    - "numpy<2"
+    - "pillow>=10.4"
+    - "opencv-python-headless<4.12"
+    - "imageio[ffmpeg]>=2.34"
+    - "huggingface_hub"
+  run:
+    - pip install git+https://github.com/ByteDance-Seed/Depth-Anything-3.git
+    # bake weights into the image for faster cold boots
+    - python -c "from huggingface_hub import snapshot_download as d; d('depth-anything/DA3MONO-LARGE', local_dir='/weights')"
+predict: "predict.py:Predictor"
