@@ -98,7 +98,7 @@ class Predictor(BasePredictor):
         max_frames: int = Input(default=200, ge=1, le=600),
     ) -> Path:
         source = Image.open(str(media))
-        animated = getattr(source, "is_animated", False)
+        animated = source.format in ("GIF", "WEBP", "PNG") and getattr(source, "is_animated", False)
         if animated and mode == "wiggle":
             raise ValueError("wiggle only works on still images")
         if animated and source.n_frames > max_frames:
